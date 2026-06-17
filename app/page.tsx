@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaWhatsapp, FaCar, FaSoap, FaShieldAlt, FaMagic } from "react-icons/fa";
+import { FaWhatsapp, FaCar, FaSoap, FaShieldAlt, FaMagic,   FaCarSide,FaCog} from "react-icons/fa";
 
 export default function SMLandingPage() {
 
@@ -33,6 +33,17 @@ export default function SMLandingPage() {
           Cuidamos do seu veículo com produtos profissionais e acabamento impecável.
         </p>
 
+        <div className="text-center mt-8 mb-4">
+          <a
+            href="https://www.gestaozap.site/landpage_pdv/48"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-red-600 to-blue-600 hover:opacity-90 transition rounded-2xl text-lg font-bold shadow-xl"
+          >
+            AGENDAR AGORA
+          </a>
+        </div>
+
         <a
           href="https://wa.me/5511999999999"
           target="_blank"
@@ -43,48 +54,83 @@ export default function SMLandingPage() {
         </a>
       </section>
 
-
       {/* SERVIÇOS */}
       <section className="py-24 px-6 bg-gray-950">
-        <h2 className="text-4xl font-bold text-center mb-16">Nossos Serviços</h2>
+        <h2 className="text-4xl font-bold text-center mb-4">
+          Nossos Serviços
+        </h2>
 
-        <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+        <p className="text-center text-gray-400 max-w-2xl mx-auto mb-16">
+          Serviços completos de estética automotiva para manter seu veículo
+          sempre limpo, protegido e valorizado.
+        </p>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
 
           {[
             {
-              icon: <FaSoap size={36} />,
-              title: "Lavagem Simples",
-              desc: "Lavagem externa com acabamento e limpeza interna básica."
+              icon: <FaCar size={36} />,
+              title: "Lavagem Externa Básica",
+              desc: "Lavagem completa da parte externa com acabamento e pretinho nos pneus."
             },
             {
-              icon: <FaCar size={36} />,
-              title: "Lavagem Detalhada",
-              desc: "Limpeza completa interna e externa com atenção aos detalhes."
+              icon: <FaSoap size={36} />,
+              title: "Lavagem Externa Detalhada",
+              desc: "Limpeza minuciosa da pintura, rodas, cantos e acabamentos."
+            },
+            {
+              icon: <FaCarSide size={36} />,
+              title: "Higienização Interna",
+              desc: "Limpeza interna de bancos, carpetes, painéis e superfícies."
+            },
+            {
+              icon: <FaCog size={36} />,
+              title: "Limpeza de Rodas",
+              desc: "Limpeza detalhada das rodas e caixas de roda removendo sujeiras acumuladas."
             },
             {
               icon: <FaShieldAlt size={36} />,
-              title: "Enceramento e Proteção de Pintura",
-              desc: "Proteção contra sol, chuva e sujeira com brilho intenso."
+              title: "Proteção e Hidratação",
+              desc: "Hidratação de plásticos internos e externos para aparência renovada."
             },
             {
               icon: <FaMagic size={36} />,
-              title: "Revitalização de Plásticos",
-              desc: "Renovação de para-choques, painéis e partes plásticas externas."
+              title: "Proteção da Pintura",
+              desc: "Aplicação de cera líquida para brilho intenso e proteção da pintura."
             }
           ].map((item, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-br from-gray-900 to-gray-800 p-10 rounded-3xl shadow-lg hover:scale-[1.03] transition"
+              className="bg-gradient-to-br from-gray-900 to-gray-800 p-8 rounded-3xl shadow-lg hover:scale-105 transition"
             >
-              <div className="text-red-500 mb-4">{item.icon}</div>
-              <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
-              <p className="text-gray-400">{item.desc}</p>
+              <div className="text-red-500 mb-4">
+                {item.icon}
+              </div>
+
+              <h3 className="text-xl font-bold mb-3">
+                {item.title}
+              </h3>
+
+              <p className="text-gray-400">
+                {item.desc}
+              </p>
             </motion.div>
           ))}
+        </div>
+
+        <div className="text-center mt-8">
+          <a
+            href="https://www.gestaozap.site/landpage_pdv/48"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-red-600 to-blue-600 hover:opacity-90 transition rounded-2xl text-lg font-bold shadow-xl"
+          >
+            AGENDAR AGORA
+          </a>
         </div>
       </section>
 
@@ -94,13 +140,25 @@ export default function SMLandingPage() {
 
         <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7303.834865600337!2d-46.683898463247374!3d-23.75032359443697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce48acab97b96b%3A0x4e4090276976064b!2sR.%20Dr.%20Nuno%20Guerner%20de%20Almeida%20-%20Parque%20Cocaia%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2004850-230!5e0!3m2!1spt-BR!2sbr!4v1772316798204!5m2!1spt-BR!2sbr"
+            src="https://maps.google.com/maps?q=-23.73292194624364,-46.6643803109024&z=18&output=embed"
+            width="100%"
+            height="400"
             className="border-0"
-            width="100%" height="400" loading="lazy" >
-            </iframe>
+            loading="lazy"
+          ></iframe>
         </div>
-      </section>
 
+      <div className="text-center mt-8">
+        <a
+          href="https://www.gestaozap.site/landpage_pdv/48"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center mb-2 px-8 py-4 bg-gradient-to-r from-red-600 to-blue-600 hover:opacity-90 transition rounded-2xl text-lg font-bold shadow-xl"
+        >
+          AGENDAR AGORA
+        </a>
+      </div>
+      </section>
 
       {/* CTA FINAL */}
       <section className="py-24 text-center bg-gradient-to-br from-black via-gray-900 to-black">
@@ -108,8 +166,18 @@ export default function SMLandingPage() {
           Agende agora e deixe seu carro como novo.
         </h2>
 
+        {/* CONTATO */}
+        <div className="mb-8 space-y-2 text-gray-300 text-lg">
+          <p className="font-semibold text-white">
+            📞 11 99020-0875
+          </p>
+          <p>
+            Estr. Canal de Cocaia, 4132 - Chácara Gaivotas, São Paulo - SP, 04849-032, Brasil
+          </p>
+        </div>
+
         <a
-          href="https://wa.me/5511999999999"
+          href="https://wa.me/5511990200875"
           target="_blank"
           className="bg-gradient-to-r from-red-600 to-blue-600 hover:opacity-90 transition px-12 py-5 rounded-2xl text-xl font-bold shadow-xl inline-flex items-center gap-3"
         >
@@ -117,7 +185,6 @@ export default function SMLandingPage() {
           FALAR NO WHATSAPP
         </a>
       </section>
-
 
       {/* BOTÃO FLUTUANTE */}
       <a
